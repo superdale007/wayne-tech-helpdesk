@@ -1,0 +1,6 @@
+.env
+logs/*
+!logs/.gitkeep
+outbox/*
+!outbox/.gitkeep
+__pycache__/

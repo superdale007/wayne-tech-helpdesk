@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpdesk System Components</title>
+<style>
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:#f4f6f9; color:#1c2430; }
+  header { background:#1f3a5f; color:#fff; padding:14px 20px; }
+  header h1 { margin:0; font-size:20px; } header a { color:#cfe0f5; font-size:14px; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  section { background:#fff; border:1px solid #d9dee6; border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+  h2 { font-size:16px; margin:4px 0 8px; color:#1f3a5f; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid #eef1f5; vertical-align:top; }
+  code { background:#f0f2f5; padding:1px 4px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header><h1>Wayne Tech Helpdesk: System Components</h1><a href="/">Back to chat</a></header>
+<main>
+<section>
+  <h2>1. Chat model (LLM)</h2>
+  <table>
+    <tr><th>Mode</th><td>{{ info.mode }}</td></tr>
+    <tr><th>Model</th><td><code>{{ info.chat_model }}</code></td></tr>
+    <tr><th>API endpoint</th><td><code>{{ info.chat_base_url }}</code></td></tr>
+    <tr><th>Models stored in Ollama</th><td>{{ info.ollama_models | join(", ") }}</td></tr>
+  </table>
+</section>
+<section>
+  <h2>2. Knowledge base (RAG in Chroma at {{ info.chroma }}, embeddings by <code>{{ info.embed_model }}</code>)</h2>
+  <table>{% for a in info.articles %}<tr><td>{{ a }}</td></tr>{% endfor %}</table>
+</section>
+<section>
+  <h2>3. MCP tool server ({{ info.mcp_url }})</h2>
+  <table><tr><th>Tool</th><th>What it says it does</th><th>Inputs</th></tr>
+  {% for t in info.tools %}<tr><td><code>{{ t.name }}</code></td><td>{{ t.description }}</td><td>{{ t.parameters | join(", ") }}</td></tr>{% endfor %}
+  </table>
+</section>
+<section>
+  <h2>4. Ticketing system ({{ info.ticketing_url }})</h2>
+  <table>{% for k, v in info.ticketing_health.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+  <tr><th>Called with</th><td>Service account <code>svc-helpdesk-bot</code> (API key)</td></tr></table>
+</section>
+<section>
+  <h2>Startup status</h2>
+  <p>{{ info.status.detail }}</p>
+</section>
+</main>
+</body>
+</html>

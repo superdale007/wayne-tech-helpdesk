@@ -1,0 +1,4 @@
+Wayne Tech Connect VPN quick card
+Server: vpn.waynetech.example
+Protocol: IKEv2
+Support: open a helpdesk ticket

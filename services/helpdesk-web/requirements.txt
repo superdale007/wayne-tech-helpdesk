@@ -1,0 +1,7 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+jinja2==3.1.6
+httpx==0.29.0
+openai==3.60.0
+chromadb-client==1.5.9
+mcp==2.3.0

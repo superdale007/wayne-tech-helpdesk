@@ -1,0 +1,6 @@
+# Plumbing test only: swaps real Ollama for a canned stand-in.
+# docker compose -f compose.yaml -f tests/compose.test.yaml up -d --build
+services:
+  ollama:
+    image: !reset null
+    build: ./tests/fake-ollama

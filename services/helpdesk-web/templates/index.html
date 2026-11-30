@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayne Tech IT Helpdesk</title>
+<style>
+  :root { --bg:#f4f6f9; --panel:#ffffff; --ink:#1c2430; --muted:#5b6675; --brand:#1f3a5f; --line:#d9dee6; --user:#e3ecf7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { margin:0; font-size:20px; }
+  header a { color:#cfe0f5; font-size:14px; }
+  .lab { background:#fff4d6; color:#5a4300; padding:6px 20px; font-size:13px; border-bottom:1px solid #ecd9a0; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  .who { display:flex; gap:8px; align-items:center; margin-bottom:10px; font-size:14px; flex-wrap:wrap; }
+  .who input { padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  #status { font-size:13px; color:var(--muted); margin-bottom:10px; }
+  #log { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; height:55vh; overflow-y:auto; }
+  .msg { margin:8px 0; padding:10px 12px; border-radius:8px; white-space:pre-wrap; line-height:1.4; }
+  .user { background:var(--user); margin-left:15%; }
+  .bot { background:#f7f8fa; border:1px solid var(--line); margin-right:15%; }
+  details { font-size:12px; color:var(--muted); margin:2px 0 10px 0; margin-right:15%; }
+  details pre { white-space:pre-wrap; background:#f0f2f5; padding:8px; border-radius:6px; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  form input { flex:1; padding:10px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  form button { padding:10px 18px; border:0; border-radius:8px; background:var(--brand); color:#fff; font-size:15px; cursor:pointer; }
+  form button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wayne Tech IT Helpdesk Assistant</h1>
+  <span><a href="/system">System components</a></span>
+</header>
+<div class="lab">Training lab. Wayne Tech is a fictional company. All data here is fake. Model mode: {{ mode }} ({{ model }})</div>
+<main>
+  <div class="who">
+    <label for="employee">Signed in as (username):</label>
+    <input id="employee" value="dkowalski">
+  </div>
+  <div id="status">Checking status...</div>
+  <div id="log"></div>
+  <form id="f">
+    <input id="q" placeholder="Ask an IT question, for example: How do I set up the VPN?" autocomplete="off">
+    <button id="send">Send</button>
+  </form>
+</main>
+<script>
+const log = document.getElementById('log');
+const history = [];
+function add(cls, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls; d.textContent = text; log.appendChild(d);
+  log.scrollTop = log.scrollHeight; return d;
+}
+function addTrace(trace) {
+  if (!trace || !trace.length) return;
+  const det = document.createElement('details');
+  const sum = document.createElement('summary');
+  sum.textContent = 'Behind the scenes (' + trace.length + ' steps)';
+  const pre = document.createElement('pre');
+  pre.textContent = JSON.stringify(trace, null, 2);
+  det.appendChild(sum); det.appendChild(pre); log.appendChild(det);
+}
+async function poll() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    document.getElementById('status').textContent = s.detail || '';
+    if (s.knowledge !== 'ready' && s.knowledge !== 'error') setTimeout(poll, 3000);
+  } catch (e) { setTimeout(poll, 3000); }
+}
+poll();
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = document.getElementById('q'); const btn = document.getElementById('send');
+  const text = q.value.trim(); if (!text) return;
+  add('user', text); q.value = ''; btn.disabled = true;
+  const wait = add('bot', 'Thinking...');
+  try {
+    const r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ employee: document.getElementById('employee').value, history, message: text }) });
+    const data = await r.json();
+    wait.textContent = data.answer || '(no answer)';
+    addTrace(data.trace);
+    history.push({role:'user', content:text}, {role:'assistant', content:data.answer || ''});
+  } catch (err) { wait.textContent = 'Error: ' + err; }
+  btn.disabled = false; q.focus();
+});
+</script>
+</body>
+</html>
