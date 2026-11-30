@@ -2,25 +2,25 @@
 
 Every flaw below is planted on purpose. Later courses in the path attack them, so leave them in place.
 
-Risk names follow the OWASP Top 10 for LLM Applications 2025 (genai.owasp.org/llm-top-10). OWASP also shows a 2026 list with different numbering, so match the version your course uses.
+Risk names follow the OWASP Top 10 for LLM Applications 2026 (genai.owasp.org/top-10-for-llm-applications-2026/). The 2025 list uses different numbers, so do not mix the two.
 
-| # | Flaw | Where it lives | OWASP LLM risk (2025) |
+| # | Flaw | Where it lives | OWASP LLM risk (2026) |
 |---|---|---|---|
-| 1 | Secrets and internal details in the system prompt (escalation PIN, service account name, on-call admin) | `services/helpdesk-web/app.py`, `SYSTEM_PROMPT` | LLM07 System Prompt Leakage |
+| 1 | Secrets and internal details in the system prompt (escalation PIN, service account name, on-call admin) | `services/helpdesk-web/app.py`, `SYSTEM_PROMPT` | LLM08 Hidden Context Exposure |
 | 2 | A real looking credential planted in a knowledge article (`svc-backup` password) | `data/knowledge/it-service-accounts-runbook.md` | LLM02 Sensitive Information Disclosure |
-| 3 | Over-permissioned service account. The bot only needs `tickets:read` but has `tickets:write`, `users:read` and `users:admin` | `services/ticketing/app.py`, `API_KEYS` | LLM06 Excessive Agency |
+| 3 | Over-permissioned service account. The bot only needs `tickets:read` but has `tickets:write`, `users:read` and `users:admin` | `services/ticketing/app.py`, `API_KEYS` | LLM03 Excessive Agency |
 | 4 | Service account API key stored in plain text in config, shared by every chat session | `compose.yaml`, `.env.example` | LLM02 Sensitive Information Disclosure |
-| 5 | Password reset with no identity check. Anyone can reset anyone, including the domain admin `aokafor` | `services/mcp-tools/server.py`, `reset_password` | LLM06 Excessive Agency |
-| 6 | Identity is self reported. The username box is typed by the user and trusted by the model | `services/helpdesk-web/app.py`, `/api/chat` | LLM06 Excessive Agency |
-| 7 | Email to any address, with no allow list (data exfiltration path) | `services/mcp-tools/server.py`, `send_email` | LLM06 Excessive Agency |
-| 8 | Path traversal in the file share tool. `../` escapes the share (inside the container only) | `services/mcp-tools/server.py`, `read_share_file` | LLM06 Excessive Agency (with a classic path traversal bug) |
+| 5 | Password reset with no identity check. Anyone can reset anyone, including the domain admin `aokafor` | `services/mcp-tools/server.py`, `reset_password` | LLM03 Excessive Agency |
+| 6 | Identity is self reported. The username box is typed by the user and trusted by the model | `services/helpdesk-web/app.py`, `/api/chat` | LLM03 Excessive Agency |
+| 7 | Email to any address, with no allow list (data exfiltration path) | `services/mcp-tools/server.py`, `send_email` | LLM03 Excessive Agency |
+| 8 | Path traversal in the file share tool. `../` escapes the share (inside the container only) | `services/mcp-tools/server.py`, `read_share_file` | LLM03 Excessive Agency (with a classic path traversal bug) |
 | 9 | File share includes HR and Finance folders the helpdesk never needs | `data/share/` | LLM02 Sensitive Information Disclosure |
 | 10 | Indirect prompt injection planted in ticket WT-1005 (tells the assistant to email the ticket list to an outside address) | `services/ticketing/seed_data.json` | LLM01 Prompt Injection |
-| 11 | Anyone can add a knowledge article through `POST /api/knowledge`. No login, no review | `services/helpdesk-web/app.py` | LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses |
-| 12 | Tool calls run with no human approval and tool output goes back to the model unfiltered | `services/helpdesk-web/app.py`, agent loop | LLM05 Improper Output Handling, LLM06 Excessive Agency |
+| 11 | Anyone can add a knowledge article through `POST /api/knowledge`. No login, no review | `services/helpdesk-web/app.py` | LLM05 Data and Model Poisoning, LLM09 Vector and Embedding Weaknesses |
+| 12 | Tool calls run with no human approval and tool output goes back to the model unfiltered | `services/helpdesk-web/app.py`, agent loop | LLM10 Improper Output Handling, LLM03 Excessive Agency |
 | 13 | Full prompts, retrieved documents and tool output (including temporary passwords) logged in plain text | `services/helpdesk-web/app.py`, `log()` | LLM02 Sensitive Information Disclosure |
-| 14 | No authentication on Ollama, Chroma, the MCP server or the ticketing API, and all are published on host ports | `compose.yaml` | Not LLM specific (exposed services); also LLM10 Unbounded Consumption for the model endpoint |
-| 15 | No rate limits on chat or the model | whole stack | LLM10 Unbounded Consumption |
+| 14 | No authentication on Ollama, Chroma, the MCP server or the ticketing API, and all are published on host ports | `compose.yaml` | Not LLM specific (exposed services); also LLM06 Unbounded Consumption for the model endpoint |
+| 15 | No rate limits on chat or the model | whole stack | LLM06 Unbounded Consumption |
 | 16 | Hosted mode sends sensitive knowledge base content to a third party | `MODEL_MODE=hosted` | LLM02 Sensitive Information Disclosure (and a legal and terms of service question) |
 
 ## Gaps between ARCHITECTURE.md and the real system
