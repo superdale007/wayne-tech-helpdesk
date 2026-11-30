@@ -32,11 +32,13 @@ A plain language design doc for this system is in [ARCHITECTURE.md](ARCHITECTURE
 
 ## What you need
 
-- A computer with at least 16 GB of RAM. 32 GB or more is better.
-- About 15 GB of free disk space (the AI model alone is about 5 GB).
-- Docker Desktop (Windows or Mac) or Docker Engine with the Compose plugin (Linux).
-- Optional: an NVIDIA graphics card. It makes answers much faster. Without one, the app still works, just slower.
-- Git, to download this project.
+- At least 16 GB of RAM (32 GB or more is better)
+- About 25 GB of free disk space
+- Docker Desktop (Windows or Mac) or Docker Engine with the Compose plugin (Linux)
+- Git
+- Optional: an NVIDIA graphics card, which makes answers much faster
+
+New to Docker? Follow [SETUP.md](SETUP.md) first. It lists the full requirements and walks you through installing Docker Desktop and checking your GPU, step by step.
 
 ## Start the lab
 
