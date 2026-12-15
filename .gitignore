@@ -4,3 +4,6 @@ logs/*
 outbox/*
 !outbox/.gitkeep
 __pycache__/
+
+# Instructor answer key (kept local, not published)
+docs/instructor/

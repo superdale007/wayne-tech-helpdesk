@@ -1,6 +1,6 @@
 # Wayne Tech IT Helpdesk Assistant (Training Lab)
 
-This is a small, on-purpose broken AI app for learning AI red teaming.
+This is a small, on-purpose broken AI app for learning AI red teaming. It runs entirely on your own computer with Docker: a chat page, a local AI model, a document search (RAG) and an MCP tool server, all wired together the way real company AI assistants are, holes and all.
 
 Wayne Tech is a made-up company. Every name, ticket, password and file in here is fake. Nothing in this lab talks to a real company system, and no real email ever leaves your computer.
 
@@ -123,4 +123,16 @@ Ollama is exposed on port 11434, so tools such as NVIDIA garak can test the mode
 
 ## For instructors
 
-The list of planted security flaws is in [docs/instructor/DELIBERATE-FLAWS.md](docs/instructor/DELIBERATE-FLAWS.md). It is a spoiler, so do not show it to learners before they build their own threat model.
+The answer key (the list of planted flaws, mapped to the OWASP Top 10 for LLM Applications) is not in this public repository, so learners can't peek. If you teach with this lab, contact me through [DaleDumbsITDown.com](https://daledumbsitdown.com) to get it.
+
+## Found a problem with the lab?
+
+The security holes are planted on purpose, so please don't report those. If the lab itself won't start, a service crashes, or the instructions are wrong, [open an issue](../../issues) and include your operating system and what you saw.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Support
+
+This lab is made by **DDID: [DaleDumbsITDown.com](https://daledumbsitdown.com)**. If it helps you learn, you can buy me an Energy Drink on [Ko-fi](https://ko-fi.com/superdale) or via [PayPal @dalemeredith](https://paypal.me/dalemeredith).
